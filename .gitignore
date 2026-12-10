@@ -1,0 +1,19 @@
+# .NET
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+src/ml-python/model/*.joblib
+
+# React / Node
+node_modules/
+dist/
+*.tsbuildinfo
+.env

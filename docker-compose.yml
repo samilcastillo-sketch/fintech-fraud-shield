@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: fraudshield
+      POSTGRES_USER: fraudshield
+      POSTGRES_PASSWORD: fraudshield
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fraudshield"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ml-python:
+    build:
+      context: ./src/ml-python
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  dotnet-api:
+    build:
+      context: ./src/backend-dotnet/FraudShield.Api
+    environment:
+      Database__Provider: Postgres
+      ConnectionStrings__Postgres: Host=postgres;Port=5432;Database=fraudshield;Username=fraudshield;Password=fraudshield
+      MlService__BaseUrl: http://ml-python:8000
+      Cors__Origins__0: http://localhost:3000
+      Cors__Origins__1: http://localhost:5173
+    ports:
+      - "5050:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ml-python:
+        condition: service_healthy
+
+  frontend-react:
+    build:
+      context: ./src/frontend-react
+    ports:
+      - "3000:80"
+    depends_on:
+      - dotnet-api
+
+volumes:
+  pgdata:

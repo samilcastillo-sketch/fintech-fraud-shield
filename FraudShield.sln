@@ -1,0 +1,42 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{269479B0-B9BF-48DB-8E02-9365DAFFF362}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "backend-dotnet", "backend-dotnet", "{D46CC192-8D77-4E26-9798-EEEC23B15B9D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FraudShield.Api", "src\backend-dotnet\FraudShield.Api\FraudShield.Api.csproj", "{E8FC4E3C-B46D-4855-9A21-E8D9703897EA}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{ED5774EB-79E3-47E0-BE0D-C902079931FC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "backend-dotnet", "backend-dotnet", "{76C79AD3-C2A1-4B37-B331-57F1D12DB7D3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FraudShield.Tests", "tests\backend-dotnet\FraudShield.Tests\FraudShield.Tests.csproj", "{34B10244-9BC3-4E2E-A4EB-03009759B369}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E8FC4E3C-B46D-4855-9A21-E8D9703897EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8FC4E3C-B46D-4855-9A21-E8D9703897EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8FC4E3C-B46D-4855-9A21-E8D9703897EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8FC4E3C-B46D-4855-9A21-E8D9703897EA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{34B10244-9BC3-4E2E-A4EB-03009759B369}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34B10244-9BC3-4E2E-A4EB-03009759B369}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34B10244-9BC3-4E2E-A4EB-03009759B369}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{34B10244-9BC3-4E2E-A4EB-03009759B369}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D46CC192-8D77-4E26-9798-EEEC23B15B9D} = {269479B0-B9BF-48DB-8E02-9365DAFFF362}
+		{E8FC4E3C-B46D-4855-9A21-E8D9703897EA} = {D46CC192-8D77-4E26-9798-EEEC23B15B9D}
+		{76C79AD3-C2A1-4B37-B331-57F1D12DB7D3} = {ED5774EB-79E3-47E0-BE0D-C902079931FC}
+		{34B10244-9BC3-4E2E-A4EB-03009759B369} = {76C79AD3-C2A1-4B37-B331-57F1D12DB7D3}
+	EndGlobalSection
+EndGlobal
